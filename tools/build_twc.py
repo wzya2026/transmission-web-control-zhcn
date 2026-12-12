@@ -15,10 +15,10 @@ for name in ['index.html','index.mobile.html']:
  s=s.replace('<html>','<html lang="zh-CN">')
  for module in ['system','system.mobile','transmission.torrents']:
   s=s.replace('script/min/'+module+'.min.js','script/'+module+'.js')
- s,found=re.subn(r'(src="tr-web-control/script/min/transmission\.min\.js\?v=\d+"></script>)',r'\1\n<script src="tr-web-control/script/rpc-compat.js?v=20261019"></script>',s,count=1)
+ s,found=re.subn(r'(src="tr-web-control/script/min/transmission\.min\.js\?v=\d+"></script>)',r'\1\n<script src="tr-web-control/script/rpc-compat.js?v=20261212"></script>',s,count=1)
  assert found==1
  s=s.replace('Theme: ','主题：').replace('Language：','语言：')
- s=s.replace('v=20200914','v=20261019').replace('v=20201001','v=20261019')
+ s=s.replace('v=20200914','v=20261212').replace('v=20201001','v=20261212')
  p.write_text(s,encoding='utf-8',newline='\r\n')
 shutil.copyfile(R/'rpc-compat.js',out/'tr-web-control/script/rpc-compat.js')
 edit('tr-web-control/config.js','defaultLang: ""','defaultLang: "zh-CN"')
@@ -27,16 +27,16 @@ theme_names={'Default':'默认','Gray':'灰色','Metro':'简洁','Material':'质
 p=out/'tr-web-control/config.js';s=p.read_text(encoding='utf-8')
 for old,new in theme_names.items():s=s.replace("text: '"+old+"'","text: '"+new+"'").replace("group: '"+old+"'","group: '"+new+"'")
 p.write_text(s,encoding='utf-8',newline='\r\n')
-edit('tr-web-control/script/system.js','version: "1.6.1"','version: "1.6.1-zhCN.2"')
-edit('tr-web-control/script/system.js','codeupdate: "20200913"','codeupdate: "20261019"')
+edit('tr-web-control/script/system.js','version: "1.6.1"','version: "1.6.1-zhCN.3"')
+edit('tr-web-control/script/system.js','codeupdate: "20200913"','codeupdate: "20261212"')
 # Avoid the archived updater advertising the unmodified legacy release over this continuation.
 edit('tr-web-control/script/system.js','checkUpdate: function (','checkUpdate: function (',count=1) if False else None
 for name in ['system.js','system.mobile.js']:
  p=out/'tr-web-control/script'/name
  if p.exists():
   s=p.read_text(encoding='utf-8')
-  s=re.sub(r'version:\s*"1\.6\.[^"]*"','version: "1.6.1-zhCN.2"',s,count=1)
-  s=re.sub(r'codeupdate:\s*"[^"]*"','codeupdate: "20261019"',s,count=1)
+  s=re.sub(r'version:\s*"1\.6\.[^"]*"','version: "1.6.1-zhCN.3"',s,count=1)
+  s=re.sub(r'codeupdate:\s*"[^"]*"','codeupdate: "20261212"',s,count=1)
   # Both clients use the same RPC compatibility layer. UI-specific old updater is read-only.
   s=re.sub(r'(checkUpdate\s*:\s*function\s*\([^)]*\)\s*\{)',r'\1\n return; // Upstream is archived; local updates are distributed as reviewed packages.\n',s)
   p.write_text(s,encoding='utf-8',newline='\r\n')
@@ -99,9 +99,9 @@ for asset in ['desktop-ui.js','desktop-ui.css']:
  target=out/'tr-web-control'/('script' if asset.endswith('.js') else 'style')/asset
  shutil.copyfile(ROOT/'src'/asset,target)
 edit('index.html','<body>','<body class="twc-desktop">')
-edit('index.html','</head>','<link rel="stylesheet" href="tr-web-control/style/desktop-ui.css?v=20261019-2"/>\n<script src="tr-web-control/script/desktop-ui.js?v=20261019-2"></script>\n</head>')
-edit('index.html',"href:'tr-web-control/template/torrent-attribute.html'","href:'tr-web-control/template/torrent-attribute.html?v=20261019-2'")
-p=out/'index.html';s=p.read_text(encoding='utf-8').replace('?v=20261019"','?v=20261019-2"');p.write_text(s,encoding='utf-8',newline='\n')
+edit('index.html','</head>','<link rel="stylesheet" href="tr-web-control/style/desktop-ui.css?v=20261212-3"/>\n<script src="tr-web-control/script/desktop-ui.js?v=20261212-3"></script>\n</head>')
+edit('index.html',"href:'tr-web-control/template/torrent-attribute.html'","href:'tr-web-control/template/torrent-attribute.html?v=20261212-3'")
+p=out/'index.html';s=p.read_text(encoding='utf-8').replace('?v=20261212"','?v=20261212-3"');p.write_text(s,encoding='utf-8',newline='\n')
 edit('tr-web-control/script/system.js','system.getTorrentInfos(rowData.id);','system.showDesktopDetails(rowData);\n\t\t\t\t\tsystem.getTorrentInfos(rowData.id);')
 edit('tr-web-control/script/system.js','\t\t}, "json");\n\n\t\t// 刷新当前页数据','\t\t\tsystem.ensureDesktopInitialSelection();\n\t\t}, "json");\n\n\t\t// 刷新当前页数据')
 edit('tr-web-control/script/system.js','\t\tif (this.currentTorrentId > 0 && transmission.torrents.all[this.currentTorrentId]) {\n\t\t\tif (transmission.torrents.all[this.currentTorrentId].infoIsLoading) return;\n\t\t}\n','')
@@ -129,6 +129,43 @@ langfile=out/'tr-web-control/i18n/zh_CN.json';lang=json.loads(langfile.read_text
 lang['title']['attribute']='任务详情 · 点选任务查看，拖动上沿调整高度'
 lang['torrent']['attribute']['tabs'].update({'base':'概览','servers':'Tracker','users':'连接用户'})
 langfile.write_text(json.dumps(lang,ensure_ascii=False,indent=2),encoding='utf-8',newline='\r\n')
+# Keep the add-torrent save path editable even when no existing torrent provides a folder suggestion.
+for template_name in ['dialog-torrent-add.html','dialog-torrent-addfile.html']:
+ p=out/'tr-web-control/template'/template_name
+ s=p.read_text(encoding='utf-8')
+ old_field='<select id="download-dir"  style="width:450px;"></select>'
+ new_field='<input id="download-dir" type="text" list="download-dir-options" autocomplete="off" placeholder="请输入保存目录" style="width:450px;"/><datalist id="download-dir-options"></datalist>'
+ assert old_field in s, 'Add-torrent save-path field missing: '+template_name
+ s=s.replace(old_field,new_field,1)
+ init_pattern=r'\t\tthisDialog\.find\("#download-dir"\)\.val\(system\.downloadDir\);.*?\t\tthisDialog\.find\("#download-dir"\)\.combobox\(\);'
+ init_replacement='''		var currentDownloadDir = system.downloadDir || (system.serverConfig && system.serverConfig["download-dir"]) || "";
+		var downloadDirs = $.merge([], transmission.downloadDirs || []);
+		if (system.dictionary.folders != null && system.dictionary.folders != "")
+		{
+			$.merge(downloadDirs, system.dictionary.folders.split("\\n"));
+		}
+		if (system.config.hideSubfolders == false && system.currentListDir != null && system.currentListDir != "") {
+			downloadDirs.unshift(system.currentListDir);
+		}
+		if (currentDownloadDir && $.inArray(currentDownloadDir, downloadDirs) == -1) {
+			downloadDirs.unshift(currentDownloadDir);
+		}
+		downloadDirs = uniq(downloadDirs.filter(function (item) {
+			return typeof item == "string" && item.trim() != "";
+		}));
+		$.each(downloadDirs, function(i, item){
+			$("<option/>").text(item).val(item).appendTo(thisDialog.find("#download-dir-options"));
+		});
+		thisDialog.find("#download-dir").val(currentDownloadDir || downloadDirs[0] || "");'''
+ s,count=re.subn(init_pattern,lambda _:init_replacement,s,count=1,flags=re.S)
+ assert count==1, 'Add-torrent save-path initialization changed: '+template_name
+ old_get='thisDialog.find("#download-dir").combobox("getValue")'
+ assert old_get in s, 'Add-torrent save-path read missing: '+template_name
+ s=s.replace(old_get,'(thisDialog.find("#download-dir").val() || "").trim()',1)
+ s=s.replace('var olddir = system.downloadDir;','var olddir = system.downloadDir;',1)
+ s=s.replace('var isnewdir = system.serverConfig["download-dir"]!=dir;','var isnewdir = (system.serverConfig && system.serverConfig["download-dir"])!=dir;',1)
+ s=s.replace('var isupload = thisDialog.find("#torrent_upload_file")[0].value!="";','if (!dir) { thisDialog.find("#download-dir").focus(); return; }\n\t\t\tvar isupload = thisDialog.find("#torrent_upload_file")[0].value!="";',1)
+ p.write_text(s,encoding='utf-8',newline='\r\n')
 patch=[];changed=[]
 for p in out.rglob('*'):
  if not p.is_file():continue

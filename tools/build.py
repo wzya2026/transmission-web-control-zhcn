@@ -27,7 +27,7 @@ def main():
     assert (extracted/'src/index.html').is_file()
     manifest=dict(twc,extracted_root=extracted.relative_to(WORK).as_posix())
     (WORK/'twc-upstream-manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
-    (WORK/'original-manifest.json').write_text(json.dumps({'url':original['url'],'sha256':original['sha256'],'size':spk.stat().st_size}),encoding='utf-8')
+    (WORK/'original-manifest.json').write_text(json.dumps({'url':original['url'],'filename':original['filename'],'package_version':original['package_version'],'sha256':original['sha256'],'size':spk.stat().st_size}),encoding='utf-8')
     with tarfile.open(spk) as t:
         payload=t.extractfile('package.tgz').read()
         (WORK/'package.tgz').write_bytes(payload)
@@ -51,8 +51,11 @@ def main():
     expected=ROOT/'release-manifest.json'
     if expected.exists():
         reference=json.loads(expected.read_text(encoding='utf-8'))
-        assert actual['spk_sha256']==reference['spk_sha256'],'Build differs from the reviewed release'
-        assert actual['web_tar_sha256']==reference['web_tar_sha256'],'Web build differs from the reviewed release'
-    print('Build complete; all source hashes and 16 unchanged core binaries verified.')
+        if actual['version']==reference['version']:
+            assert actual['spk_sha256']==reference['spk_sha256'],'Build differs from the reviewed release'
+            assert actual['web_tar_sha256']==reference['web_tar_sha256'],'Web build differs from the reviewed release'
+        else:
+            print('Candidate build: reviewed release manifest retained for previous version '+reference['version'])
+    print('Build complete; pinned source hashes and original core binary hashes verified.')
 
 if __name__=='__main__':main()

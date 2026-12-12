@@ -1,6 +1,6 @@
 # Transmission Web Control 中文适配版
 
-沿用“栽培者 / ronggang”的 **Transmission Web Control 1.6.1**，保留经典中文表格界面，适配 **Transmission 4.1.3**。这是独立的非官方社区适配项目，原作者、Transmission 和 SynoCommunity 均未为本包背书。
+沿用“栽培者 / ronggang”的 **Transmission Web Control 1.6.1**，保留经典中文表格界面，适配 **Transmission 4.1.5**。这是独立的非官方社区适配项目，原作者、Transmission 和 SynoCommunity 均未为本包背书。
 
 **[下载安装包](https://github.com/wzya2026/transmission-web-control-zhcn/releases)** · [安装与恢复](docs/安装与恢复.md) · [验证范围](docs/验证范围.md) · [后续升级](docs/后续升级.md) · [开发记录](docs/开发记录-2026-10-19.md)
 
@@ -12,7 +12,7 @@
 - 已装官方套件、只想更换中文网页的用户，可以使用网页包和备份/恢复脚本。
 - **不适用于没有“+”的 DS423（ARM）**，也不是所有群晖型号通用的安装包。
 
-网页版本 **1.6.1-zhCN.2**，自定义套件版本 **4.1.3-3102**。安装包未签名，**已在 SA6400 / DSM 7.4.1 上通过 DSM 套件管理命令实际升级并启动**；DS423+ 全新安装尚未实测。本版继续标为预发行版本。
+网页版本 **1.6.1-zhCN.3**，自定义套件版本 **4.1.5-3105**。本次版本基于 SynoCommunity Transmission 4.1.5-33；内核文件直接保留自官方 x64 SPK，没有从源码重新编译。本地构建产物尚未在 DSM 实机安装验证，SPK 未签名。
 
 ## 这次改了什么
 
@@ -26,7 +26,7 @@
 
 ## 下载与安装
 
-到 **Releases** 下载 `Transmission-4.1.3-3102-zhCN-x64-DSM7.spk`，在“套件中心 → 手动安装”选择它。先备份已有套件的配置、任务记录；不要通过卸载旧版来完成升级。Transmission 的网页账号由安装向导单独设置，不是 DSM 管理员账号。
+到 **Releases** 下载 `Transmission-4.1.5-3105-zhCN-x64-DSM7.spk`，在“套件中心 → 手动安装”选择它。先备份已有套件的配置、任务记录；不要通过卸载旧版来完成升级。Transmission 的网页账号由安装向导单独设置，不是 DSM 管理员账号。
 
 已安装官方 Transmission 的用户，也可以下载网页压缩包、`web-ui.sha256` 及两个 `.sh` 脚本，按照[安装与恢复](docs/安装与恢复.md)只替换网页。脚本会备份旧网页，保留下载服务及任务。
 
